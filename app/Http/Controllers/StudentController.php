@@ -15,7 +15,7 @@ class StudentController extends Controller
         $students = Student::latest()->get();
         return view('student.index', [
             'title' => 'Student',
-            'students' => $students
+            'students' => Student::latest()->get(),
         ]);
     }
 
@@ -46,7 +46,7 @@ class StudentController extends Controller
 
         Student::create($validated);
 
-        return redirect()->route('student.index');
+        return redirect()->route('student.index')->withSuccess('Data berhasil ditambahkan');
     }
 
     /**
@@ -60,17 +60,25 @@ class StudentController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(student $student)
     {
+        return view('student.edit', [
+            'title' => 'Edit Student',
+            'students' => $student,
+        ]);
         //
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, student $student)
     {
-        //
+    $validated = $request->validate([]); 
+
+    Student::update($validated);
+
+        return redirect()->route('student.index')->withSuccess('Data berhasil diubah');
     }
 
     /**
