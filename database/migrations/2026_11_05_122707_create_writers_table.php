@@ -17,7 +17,7 @@ return new class extends Migration
             $table->text('novel');
             $table->string('foto')->nullable();
             $table->timestamps();
-        });
+        }); 
     }
 
     public function down(): void

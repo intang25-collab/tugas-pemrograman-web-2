@@ -1,7 +1,7 @@
 @extends('app')
 
 @section('content')
-    <h2 class="text-xl font-semibold mb-4">Tambah Data Penulis</h2>
+    <h2 class="text-xl font-semibold mb-4">YUK! Tambah Data Penulisnya</h2>
 
     @if ($errors->any())
         <div class="bg-red-100 text-red-700 p-3 rounded mb-4">
@@ -18,40 +18,36 @@
 
         <div class="mb-4">
             <label class="block mb-1">Nama</label>
-            <input type="text" name="nama" value="{{ old('nama') }}"
-                class="w-full border p-2 rounded" required>
+            <input type="text" name="nama" value="{{ old('Nama') }}" class="w-full border p-2 rounded" required>
         </div>
 
         <div class="mb-4">
             <label class="block mb-1">Email</label>
-            <input type="email" name="email" value="{{ old('email') }}"
-                class="w-full border p-2 rounded" required>
+            <input type="email" name="email" value="{{ old('Email') }}" class="w-full border p-2 rounded" required>
         </div>
 
         <div class="mb-4">
             <label class="block mb-1">Genre Tulisan</label>
-            <input type="text" name="genre_tulisan" value="{{ old('genre_tulisan') }}"
-                class="w-full border p-2 rounded" required>
+            <input type="text" name="genre_tulisan" value="{{ old('Genre_tulisan') }}" class="w-full border p-2 rounded"
+                required>
         </div>
 
         <div class="mb-4">
             <label class="block mb-1">Jumlah Buku</label>
-            <input type="number" name="jumlah_buku" value="{{ old('jumlah_buku') }}"
-                min="0" class="w-full border p-2 rounded" required>
+            <input type="number" name="jumlah_buku" value="{{ old('Jumlah_buku') }}" min="0"
+                class="w-full border p-2 rounded" required>
         </div>
 
         <div class="mb-4">
             <label class="block mb-1">Novel</label>
-            <textarea name="novel" class="w-full border p-2 rounded" required>{{ old('novel') }}</textarea>
+            <textarea name="novel" class="w-full border p-2 rounded" required>{{ old('Novel') }}</textarea>
         </div>
 
-        <button type="submit"
-            class="bg-blue-600 text-white px-4 py-2 rounded">
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">
             Simpan
         </button>
 
-        <a href="{{ route('writers.index') }}"
-            class="bg-gray-500 text-white px-4 py-2 rounded">
+        <a href="{{ route('writers.index') }}" class="bg-gray-500 text-white px-4 py-2 rounded">
             Kembali
         </a>
     </form>

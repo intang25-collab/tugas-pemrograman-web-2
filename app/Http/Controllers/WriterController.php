@@ -7,14 +7,19 @@ use Illuminate\Http\Request;
 
 class WriterController extends Controller
 {
+
     public function index()
-    {
-        $writers = Writer::all();
+{
+    $writers = Writer::all();
 
-        return view('writers.index', compact('writers'));
-    }
+    return view('writers.index', compact('writers'));
+}
 
-    public function create()
+public function show(Writer $writer)
+{
+    return view('writers.show', compact('writer'));
+}
+    public function create() 
     {
         return view('writers.create');
     }

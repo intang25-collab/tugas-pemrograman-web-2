@@ -19,45 +19,38 @@
 
         <div class="mb-4">
             <label class="block mb-1">Nama</label>
-            <input type="text" name="nama"
-                value="{{ old('nama', $writer->nama) }}"
-                class="w-full border p-2 rounded" required>
+            <input type="text" name="nama" value="{{ old('nama', $writer->nama) }}" class="w-full border p-2 rounded"
+                required>
         </div>
 
         <div class="mb-4">
             <label class="block mb-1">Email</label>
-            <input type="email" name="email"
-                value="{{ old('email', $writer->email) }}"
+            <input type="email" name="email" value="{{ old('email', $writer->email) }}"
                 class="w-full border p-2 rounded" required>
         </div>
 
         <div class="mb-4">
             <label class="block mb-1">Genre Tulisan</label>
-            <input type="text" name="genre_tulisan"
-                value="{{ old('genre_tulisan', $writer->genre_tulisan) }}"
+            <input type="text" name="genre_tulisan" value="{{ old('genre_tulisan', $writer->genre_tulisan) }}"
                 class="w-full border p-2 rounded" required>
         </div>
 
         <div class="mb-4">
             <label class="block mb-1">Jumlah Buku</label>
-            <input type="number" name="jumlah_buku"
-                value="{{ old('jumlah_buku', $writer->jumlah_buku) }}"
-                min="0" class="w-full border p-2 rounded" required>
+            <input type="number" name="jumlah_buku" value="{{ old('jumlah_buku', $writer->jumlah_buku) }}" min="0"
+                class="w-full border p-2 rounded" required>
         </div>
 
         <div class="mb-4">
             <label class="block mb-1">Novel</label>
-            <textarea name="novel"
-                class="w-full border p-2 rounded" required>{{ old('novel', $writer->novel) }}</textarea>
+            <textarea name="novel" class="w-full border p-2 rounded" required>{{ old('novel', $writer->novel) }}</textarea>
         </div>
 
-        <button type="submit"
-            class="bg-blue-600 text-white px-4 py-2 rounded">
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">
             Update
         </button>
 
-        <a href="{{ route('writers.index') }}"
-            class="bg-gray-500 text-white px-4 py-2 rounded">
+        <a href="{{ route('writers.index') }}" class="bg-gray-500 text-white px-4 py-2 rounded">
             Kembali
         </a>
     </form>
