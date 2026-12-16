@@ -4,7 +4,7 @@
     <div class="container my-4" style="max-width: 600px;">
         <h3 class="mb-4">Edit Student</h3>
 
-        <form action="{{ route('student.update', $student) }}" method="POST">
+        <form action="{{ route('student.Update', $student) }}" method="POST">
             @csrf
             @method('put')
 

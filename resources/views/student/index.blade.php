@@ -1,26 +1,31 @@
 <x-app>
-    <x-slot:title>Student</x-slot>
+    <x-slot:title>{{ $title }}</x-slot>
 
-    <div class="container my-4">
-        <h2 class="text-center bg-primary text-white p-3 rounded">Student</h2>
+    <h3 class="fw-bold text-danger mb-3">
+        Daftar Student
+    </h3>
 
-        @if (session('success'))
-            <div class="alert alert-success">
-                {{ session('success') }}
-            </div>
-        @endif
+    @if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
 
-        <a href="{{ route('student.create') }}" class="btn btn-primary mb-3">Create Student</a>
+    <a href="{{ route('student.create') }}" class="btn btn-primary mb-3">
+        Create Student
+    </a>
 
-        <table class="table table-bordered align-middle">
+    <div class="table-responsive shadow-sm rounded">
+        <table class="table table-bordered table-hover align-middle bg-white mb-0">
             <thead>
                 <tr>
-                    <th>#</th>
+                    <th>No</th>
                     <th>Name</th>
                     <th>NIM</th>
-                    <th>Action</th>
+                    <th>Aksi</th>
                 </tr>
             </thead>
+
             <tbody>
                 @foreach ($students as $index => $student)
                     <tr>
@@ -28,14 +33,17 @@
                         <td>{{ $student->name }}</td>
                         <td>{{ $student->nim }}</td>
                         <td>
-                            <a href="{{ route('student.edit', $student->id) }}"
-                                class="btn btn-warning btn-sm text-white">Edit</a>
+                            <a href="{{ route('student.edit', $student->id) }}" class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
 
                             <form action="{{ route('student.destroy', $student->id) }}" method="POST" class="d-inline">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="btn btn-danger btn-sm"
-                                    onclick="return confirm('Are you sure?')">Delete</button>
+
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    Delete
+                                </button>
                             </form>
                         </td>
                     </tr>
